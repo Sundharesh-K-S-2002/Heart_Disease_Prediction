@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Heart Health Predictor | Prediction</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a1a2f 0%, #1b3b4f 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background animations */
+        .bg-orb {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 90, 120, 0.15) 0%, rgba(20, 100, 180, 0.15) 80%);
+            filter: blur(80px);
+            animation: orbFloat 25s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 80vmin;
+            height: 80vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 80%, rgba(0, 200, 255, 0.15) 0%, rgba(120, 40, 160, 0.1) 90%);
+            filter: blur(90px);
+            bottom: 0;
+            right: 0;
+            animation: orbFloat2 20s infinite alternate-reverse;
+            z-index: 0;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(-10%, -10%) scale(1); opacity: 0.4; }
+            100% { transform: translate(15%, 15%) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes orbFloat2 {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0.3; }
+            100% { transform: translate(-20%, -20%) scale(1.3); opacity: 0.6; }
+        }
+
+        /* Main layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== LEFT SIDEBAR NAVIGATION ===== */
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            box-shadow: 5px 0 30px -10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .sidebar-logo i {
+            font-size: 2.5rem;
+            color: #dc3545;
+            animation: iconPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .sidebar-logo h2 {
+            font-weight: 700;
+            color: #0b2b4a;
+            font-size: 1.4rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .nav-menu {
+            flex: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 50px;
+            color: #1e4a6d;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            width: 24px;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+
+        .nav-link:hover i {
+            color: #dc3545;
+        }
+
+        .nav-link.active {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(220, 53, 69, 0.5);
+        }
+
+        .nav-link.active i {
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #dc3545, #ff8a9f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .user-avatar svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            stroke-width: 2;
+        }
+
+        .user-details {
+            overflow: hidden;
+        }
+
+        .user-details h6 {
+            font-weight: 700;
+            color: #0b2b4a;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-details p {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 50px;
+            border: 1px solid #dc3545;
+            background: transparent;
+            color: #dc3545;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Overlay for mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            backdrop-filter: blur(3px);
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* ===== RIGHT CONTENT AREA ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            position: relative;
+            z-index: 20;
+            transition: margin-left 0.3s ease;
+        }
+
+        .prediction-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 3rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+            padding: 2.5rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Heartbeat background animation */
+        .heartbeat-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .pulse-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15rem;
+            color: rgba(220, 60, 80, 0.2);
+            animation: slowPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes slowPulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+        }
+
+        /* Header styles */
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .heart-icon {
+            color: #dc3545;
+            font-size: 3rem;
+            filter: drop-shadow(0 8px 16px rgba(220, 53, 69, 0.5));
+            animation: iconPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #0b2b4a;
+            letter-spacing: -0.02em;
+            margin: 1rem 0 0.5rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        .subtitle {
+            color: #1e4a6d;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+        }
+
+        /* Section styles */
+        .form-section {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 0.8rem;
+            border-radius: 50%;
+        }
+
+        .section-title h3 {
+            font-weight: 600;
+            color: #0b2b4a;
+            margin: 0;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+        }
+
+        /* Form controls */
+        .form-label {
+            font-weight: 600;
+            color: #1e4a6d;
+            margin-bottom: 0.5rem;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .form-control, .form-select {
+            border-radius: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 0.7rem 1.2rem;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+            border-color: #dc3545;
+        }
+
+        /* Field name badges */
+        .field-badge {
+            display: inline-block;
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            margin-left: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Toggle switch for Yes/No */
+        .toggle-switch {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .toggle-option {
+            flex: 1;
+        }
+
+        .toggle-option input[type="radio"] {
+            display: none;
+        }
+
+        .toggle-option label {
+            display: block;
+            text-align: center;
+            padding: 0.7rem;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .toggle-option input[type="radio"]:checked + label {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        /* Predict button */
+        .btn-predict {
+            background: #dc3545;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            border-radius: 60px;
+            box-shadow: 0 20px 30px -8px rgba(220, 53, 69, 0.5);
+            transition: all 0.3s ease;
+            color: white;
+            width: 100%;
+            max-width: 400px;
+            margin: 2rem auto 0;
+            display: block;
+        }
+
+        .btn-predict:hover {
+            background: #28a745;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 30px 40px -8px #28a745;
+        }
+
+        .btn-predict i {
+            margin-right: 0.8rem;
+        }
+
+        /* Django template comment */
+        .django-comment {
+            background: rgba(0, 0, 0, 0.02);
+            border-left: 4px solid #6c757d;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            font-family: monospace;
+            color: #6c757d;
+            border-radius: 0 50px 50px 0;
+            font-size: 0.85rem;
+        }
+
+        .django-comment i {
+            margin-right: 0.5rem;
+            color: #dc3545;
+        }
+
+        /* Alert styles */
+        .alert-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 300px;
+            max-width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert {
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .prediction-card {
+                padding: 2rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                background: rgba(255, 255, 255, 0.98);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .prediction-card {
+                padding: 1.5rem;
+                border-radius: 2rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .toggle-switch {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .form-section {
+                padding: 1.2rem;
+            }
+            
+            .section-title i {
+                font-size: 1.2rem;
+                padding: 0.6rem;
+            }
+            
+            .field-badge {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 0.5rem;
+            }
+            
+            .prediction-card {
+                padding: 1rem;
+                border-radius: 1.5rem;
+            }
+            
+            .alert-popup {
+                left: 10px;
+                right: 10px;
+                min-width: auto;
+            }
+            
+            .row {
+                margin: 0 -0.5rem;
+            }
+            
+            .col-md-4, .col-md-6 {
+                padding: 0 0.5rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .section-title h3 {
+                font-size: 1rem;
+            }
+            
+            .form-label {
+                font-size: 0.8rem;
+            }
+            
+            .btn-predict {
+                padding: 1rem 2rem;
+            }
+        }
+
+        /* Landscape mode */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .sidebar {
+                overflow-y: auto;
+                padding: 1rem;
+            }
+            
+            .sidebar-logo {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            
+            .prediction-card {
+                min-height: auto;
+            }
+        }
+
+        /* Code styling */
+        code {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) {
+            .btn-predict:hover {
+                background: #dc3545;
+                transform: none;
+            }
+            
+            .nav-link:hover {
+                background: transparent;
+                color: #1e4a6d;
+            }
+            
+            .nav-link.active {
+                background: #dc3545;
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background animations -->
+    <div class="bg-orb" style="top: -10%; left: -5%;"></div>
+    <div class="bg-orb-2" style="bottom: -10%; right: -5%;"></div>
+
+    <!-- Alert container -->
+    <div id="alertContainer" class="alert-popup" style="display: none;"></div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- LEFT SIDEBAR NAVIGATION -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-heartbeat"></i>
+                <div>
+                    <h2>Heart Predict</h2>
+                </div>
+            </div>
+
+            <div class="nav-menu">
+                <!-- History Nav Item -->
+                <div class="nav-item">
+                    <a href="{% url 'dashboard' %}" class="nav-link" id="history-nav">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </div>
+                
+                <!-- Prediction Nav Item - Active -->
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" id="prediction-nav">
+                        <i class="fas fa-heart"></i>
+                        <span>Prediction</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <h6>John Doe</h6>
+                        <p>john@example.com</p>
+                    </div>
+                </div>
+                <a href="{% url 'login' %}" style="text-decoration: none;">
+                    <button class="logout-btn" onclick="showAlert('Logged out successfully!', 'success')">
+                        <i class="fas fa-sign-out-alt me-2"></i>
+                        <span>Logout</span>
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT CONTENT AREA -->
+        <div class="main-content">
+            <!-- Main Prediction Card -->
+            <div class="prediction-card">
+                <!-- Heartbeat background -->
+                <div class="heartbeat-bg">
+                    <div class="pulse-heart">❤️</div>
+                </div>
+
+                <!-- Form Header -->
+                <div class="form-header">
+                    <div class="heart-icon">❤️</div>
+                    <h1>Heart Disease Risk Assessment</h1>
+                </div>
+
+                <!-- Prediction Form -->
+                <form id="predictionForm" method="POST" action="{% url 'predict_heart' %}">
+                    {% csrf_token %}
+                    
+                    <!-- 1️⃣ Basic Information Section -->
+                     <input type="hidden" name="user_id">
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-user-md"></i>
+                            <h3>Basic Information</h3>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Name
+                                    <span class="field-badge">name</span>
+                                </label>
+                                <input type="text" class="form-control" name="name" id="name" placeholder="Enter your name" min="1" max="120" value="" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Age (years) 
+                                    <span class="field-badge">age</span>
+                                </label>
+                                <input type="number" class="form-control" name="age" id="age" placeholder="e.g., 55" min="1" max="120" value="" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Sex 
+                                    <span class="field-badge">sex</span>
+                                </label>
+                                <select class="form-select" name="sex" id="sex" required>
+                                    <option value="" selected disabled>Select sex</option>
+                                    <option value="1">Male</option>
+                                    <option value="0">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2️⃣ Chest & Pain Details -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>Chest & Pain Details</h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <label class="form-label">
+                                    Chest Pain Type 
+                                    <span class="field-badge">cp</span>
+                                </label>
+                                <select class="form-select" name="cp" id="cp" required>
+                                    <option value="" selected disabled>Select chest pain type</option>
+                                    <option value="0">Typical Angina</option>
+                                    <option value="1">Atypical Angina</option>
+                                    <option value="2">Non-anginal Pain</option>
+                                    <option value="3">Asymptomatic</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3️⃣ Medical Measurements -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-stethoscope"></i>
+                            <h3>Medical Measurements</h3>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Resting Blood Pressure (mm Hg) 
+                                    <span class="field-badge">trestbps</span>
+                                </label>
+                                <input type="number" class="form-control" name="trestbps" id="trestbps" placeholder="e.g., 130" min="80" max="200" value="" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Cholesterol Level (mg/dl) 
+                                    <span class="field-badge">chol</span>
+                                </label>
+                                <input type="number" class="form-control" name="chol" id="chol" placeholder="e.g., 240" min="100" max="400" value="" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Fasting Blood Sugar > 120 mg/dl 
+                                    <span class="field-badge">fbs</span>
+                                </label>
+                                <div class="toggle-switch">
+                                    <div class="toggle-option">
+                                        <input type="radio" name="fbs" id="fbsYes" value="1" required>
+                                        <label for="fbsYes">Yes</label>
+                                    </div>
+                                    <div class="toggle-option">
+                                        <input type="radio" name="fbs" id="fbsNo" value="0" checked>
+                                        <label for="fbsNo">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Resting ECG Result 
+                                    <span class="field-badge">restecg</span>
+                                </label>
+                                <select class="form-select" name="restecg" id="restecg" required>
+                                    <option value="" selected disabled>Select ECG result</option>
+                                    <option value="0">Normal</option>
+                                    <option value="1">ST-T Wave Abnormality</option>
+                                    <option value="2">Left Ventricular Hypertrophy</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Maximum Heart Rate Achieved 
+                                    <span class="field-badge">thalach</span>
+                                </label>
+                                <input type="number" class="form-control" name="thalach" id="thalach" placeholder="e.g., 150" min="60" max="220" value="" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4️⃣ Exercise Related -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-running"></i>
+                            <h3>Exercise Related</h3>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    Exercise Induced Angina 
+                                    <span class="field-badge">exang</span>
+                                </label>
+                                <div class="toggle-switch">
+                                    <div class="toggle-option">
+                                        <input type="radio" name="exang" id="exangYes" value="1" required>
+                                        <label for="exangYes">Yes</label>
+                                    </div>
+                                    <div class="toggle-option">
+                                        <input type="radio" name="exang" id="exangNo" value="0" checked>
+                                        <label for="exangNo">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    Oldpeak (ST depression) 
+                                    <span class="field-badge">oldpeak</span>
+                                </label>
+                                <input type="number" step="0.1" class="form-control" name="oldpeak" id="oldpeak" placeholder="e.g., 1.5" min="0" max="6" value="" required>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label">
+                                    Slope of ST Segment 
+                                    <span class="field-badge">slope</span>
+                                </label>
+                                <select class="form-select" name="slope" id="slope" required>
+                                    <option value="" selected disabled>Select slope</option>
+                                    <option value="0">Upsloping</option>
+                                    <option value="1">Flat</option>
+                                    <option value="2">Downsloping</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5️⃣ Advanced Inputs -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-microscope"></i>
+                            <h3>Advanced Inputs</h3>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Number of Major Vessels (0-3) 
+                                    <span class="field-badge">ca</span>
+                                </label>
+                                <select class="form-select" name="ca" id="ca" required>
+                                    <option value="" selected disabled>Select number</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Thalassemia Type 
+                                    <span class="field-badge">thal</span>
+                                </label>
+                                <select class="form-select" name="thal" id="thal" required>
+                                    <option value="" selected disabled>Select type</option>
+                                    <option value="0">Normal</option>
+                                    <option value="1">Fixed Defect</option>
+                                    <option value="2">Reversible Defect</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Predict Button -->
+                    <button  id="predictionForm" type="submit" class="btn-predict">
+                        <i class="fas fa-heart"></i>
+                        Predict Risk
+                    </button>
+                    
+                    <!-- Prediction Result (shown after submission) -->
+                    <div id="predictionResult" class="mt-4" style="display: none;">
+                        <div class="alert alert-success text-center">
+                            <h4>Prediction Result</h4>
+                            <strong id="resultText"></strong>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Function to show alert popup
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.role = 'alert';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove(); if(document.querySelectorAll('.alert').length === 0) document.getElementById('alertContainer').style.display = 'none';"></button>
+            `;
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            alertContainer.style.display = 'block';
+            
+            setTimeout(() => {
+                if (alertContainer.firstChild) {
+                    alertContainer.firstChild.remove();
+                    if (document.querySelectorAll('.alert').length === 0) {
+                        alertContainer.style.display = 'none';
+                    }
+                }
+            }, 4000);
+        }
+        document.getElementById("predictionForm").addEventListener("submit", function () {
+
+            const fields = [
+                "age","sex","cp","trestbps","chol",
+                "restecg","thalach","oldpeak","slope","ca","thal"
+            ];
+            console.log("fields => ",fields)
+
+            fields.forEach(function(id){
+                const el = document.getElementById(id);
+                if(el && el.value !== ""){
+                    el.value = Number(el.value);
+                }
+            });
+
+            const radioFields = ["fbs","exang"];
+
+            radioFields.forEach(function(name){
+                const selected = document.querySelector('input[name="'+name+'"]:checked');
+                console.log("selected => ",selected)
+                if(selected){
+                    selected.value = Number(selected.value);
+                }
+            });
+
+        });
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('active')) {
+                menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        // Close sidebar
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        }
+
+        // Go to history page
+        function goToHistory() {
+            closeSidebar();
+            window.location.href = '/history';
+        }
+
+        // Form submission
+        {% comment %} document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get all form values
+            const formData = {
+                name:document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                sex: document.getElementById('sex').value,
+                cp: document.getElementById('cp').value,
+                trestbps: document.getElementById('trestbps').value,
+                chol: document.getElementById('chol').value,
+                fbs: document.querySelector('input[name="fbs"]:checked')?.value,
+                restecg: document.getElementById('restecg').value,
+                thalach: document.getElementById('thalach').value,
+                exang: document.querySelector('input[name="exang"]:checked')?.value,
+                oldpeak: document.getElementById('oldpeak').value,
+                slope: document.getElementById('slope').value,
+                ca: document.getElementById('ca').value,
+                thal: document.getElementById('thal').value
+            }; {% endcomment %}
+
+            // Check if all fields are filled
+            for (let [key, value] of Object.entries(formData)) {
+                if (!value || value === '') {
+                    showAlert(`Please fill in all fields. Missing: ${key}`, 'danger');
+                    return;
+                }
+            }
+
+            // Simulate ML prediction (random result for demo)
+            const randomResult = Math.random();
+            let result, riskClass;
+            
+            if (randomResult < 0.4) {
+                result = 'Low Risk - Your heart health looks good! ❤️';
+                riskClass = 'success';
+            } else if (randomResult < 0.7) {
+                result = 'Moderate Risk - Please consult a doctor ⚠️';
+                riskClass = 'warning';
+            } else {
+                result = 'High Risk - Immediate medical attention recommended 🚨';
+                riskClass = 'danger';
+            }
+
+            // Show prediction result
+            const resultDiv = document.getElementById('predictionResult');
+            const resultText = document.getElementById('resultText');
+            
+            resultDiv.style.display = 'block';
+            resultDiv.querySelector('.alert').className = `alert alert-${riskClass} text-center`;
+            resultText.textContent = result;
+            
+            // Show success message
+            showAlert('Prediction completed successfully!', 'success');
+            
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            console.log('Form Data:', formData);
+            console.log('Prediction Result:', result);
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeSidebar();
+            }
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !menuToggle.contains(event.target) && sidebar.classList.contains('active')) {
+                    closeSidebar();
+                }
+            }
+        });
+
+        // Input validation for number fields
+        
+    </script>
+
+    <style>
+        .alert-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .alert-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .alert-warning {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .alert-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .alert {
+            border-radius: 50px;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+        
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Form section hover effect */
+        .form-section {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</body>
+</html>

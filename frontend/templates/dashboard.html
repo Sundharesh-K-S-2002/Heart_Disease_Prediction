@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Health Predictor | History</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a1a2f 0%, #1b3b4f 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background animations */
+        .bg-orb {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 90, 120, 0.15) 0%, rgba(20, 100, 180, 0.15) 80%);
+            filter: blur(80px);
+            animation: orbFloat 25s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 80vmin;
+            height: 80vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 80%, rgba(0, 200, 255, 0.15) 0%, rgba(120, 40, 160, 0.1) 90%);
+            filter: blur(90px);
+            bottom: 0;
+            right: 0;
+            animation: orbFloat2 20s infinite alternate-reverse;
+            z-index: 0;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(-10%, -10%) scale(1); opacity: 0.4; }
+            100% { transform: translate(15%, 15%) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes orbFloat2 {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0.3; }
+            100% { transform: translate(-20%, -20%) scale(1.3); opacity: 0.6; }
+        }
+
+        /* Main layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== LEFT SIDEBAR NAVIGATION ===== */
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            box-shadow: 5px 0 30px -10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .sidebar-logo i {
+            font-size: 2.5rem;
+            color: #dc3545;
+            animation: iconPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .sidebar-logo h2 {
+            font-weight: 700;
+            color: #0b2b4a;
+            font-size: 1.4rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .sidebar-logo span {
+            font-size: 0.8rem;
+            color: #6c757d;
+            display: block;
+        }
+
+        .nav-menu {
+            flex: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 50px;
+            color: #1e4a6d;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            width: 24px;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+
+        .nav-link:hover i {
+            color: #dc3545;
+        }
+
+        .nav-link.active {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(220, 53, 69, 0.5);
+        }
+
+        .nav-link.active i {
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #dc3545, #ff8a9f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .user-details {
+            overflow: hidden;
+        }
+
+        .user-details h6 {
+            font-weight: 700;
+            color: #0b2b4a;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-details p {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 50px;
+            border: 1px solid #dc3545;
+            background: transparent;
+            color: #dc3545;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* ===== RIGHT CONTENT AREA ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            position: relative;
+            z-index: 20;
+            transition: all 0.3s ease;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 3rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.5);
+            padding: 2.5rem;
+            min-height: calc(100vh - 4rem);
+        }
+
+        /* Page header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .page-header i {
+            font-size: 2rem;
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        .page-header h2 {
+            font-weight: 700;
+            color: #0b2b4a;
+            margin: 0;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+        }
+
+        .page-header p {
+            color: #6c757d;
+            margin: 0;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+        }
+
+        /* Django field badge */
+        .django-field {
+            display: inline-block;
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            margin-left: 0.3rem;
+            letter-spacing: 0.3px;
+            vertical-align: middle;
+        }
+
+        /* Table styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem;
+            max-height: 600px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            margin-bottom: 0;
+            width: 100%;
+            min-width: 1200px; /* Ensures horizontal scroll on mobile */
+        }
+
+        .table thead th {
+            background: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+            font-weight: 700;
+            border: none;
+            padding: 1rem 0.8rem;
+            font-size: 0.85rem;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .table tbody td {
+            padding: 1rem 0.8rem;
+            color: #1e4a6d;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Column tooltip */
+        th {
+            position: relative;
+            cursor: help;
+        }
+
+        th:hover::after {
+            content: attr(data-field);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .risk-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .risk-low {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+
+        .risk-moderate {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .risk-high {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .action-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            border: none;
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Filter section */
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-input {
+            flex: 1;
+            min-width: 200px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 0.7rem 1.2rem;
+            background: white;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            border: none;
+            background: #dc3545;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: #28a745;
+        }
+
+        /* Alert styles */
+        .alert-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert {
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pagination */
+        .pagination {
+            flex-wrap: wrap;
+        }
+        
+        .pagination .page-link {
+            border-radius: 50px;
+            margin: 0 3px;
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .pagination .page-item.active .page-link {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .content-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+            }
+            
+            .filter-input, .filter-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 1000;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+                border-radius: 2rem;
+                min-height: calc(100vh - 2rem);
+            }
+            
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .page-header i {
+                margin-bottom: 0.5rem;
+            }
+            
+            .django-field {
+                display: none;
+            }
+            
+            th {
+                font-size: 0.75rem;
+                padding: 0.8rem 0.5rem;
+            }
+            
+            td {
+                font-size: 0.8rem;
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .risk-badge {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+            
+            .action-btn {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 0.5rem;
+            }
+            
+            .content-card {
+                padding: 1rem;
+                border-radius: 1.5rem;
+            }
+            
+            .table thead th {
+                padding: 0.6rem 0.4rem;
+                font-size: 0.7rem;
+            }
+            
+            .table tbody td {
+                padding: 0.6rem 0.4rem;
+                font-size: 0.7rem;
+            }
+            
+            .filter-input {
+                min-width: 100%;
+            }
+            
+            .alert-popup {
+                left: 20px;
+                right: 20px;
+                min-width: auto;
+            }
+            
+            .pagination .page-link {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Landscape mode on mobile */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .sidebar {
+                padding: 1rem;
+            }
+            
+            .sidebar-logo {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            
+            .user-info {
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) {
+            .nav-link:hover {
+                background: transparent;
+                color: #1e4a6d;
+            }
+            
+            .nav-link.active {
+                background: #dc3545;
+                color: white;
+            }
+            
+            .action-btn:hover {
+                background: rgba(220, 53, 69, 0.1);
+                color: #dc3545;
+            }
+            
+            .filter-btn:hover {
+                background: #dc3545;
+            }
+            
+            th:hover::after {
+                display: none;
+            }
+        }
+
+        /* High-resolution screens */
+        @media (min-width: 1400px) {
+            .main-content {
+                max-width: 1600px;
+                margin-left: 280px;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background animations -->
+    <div class="bg-orb" style="top: -10%; left: -5%;"></div>
+    <div class="bg-orb-2" style="bottom: -10%; right: -5%;"></div>
+
+    <!-- Alert container -->
+    <div id="alertContainer" class="alert-popup" style="display: none;"></div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- LEFT SIDEBAR NAVIGATION -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-heartbeat"></i>
+                <div>
+                    <h2>Heart Predict</h2>
+                    <!-- <span>Health Dashboard</span> -->
+                </div>
+            </div>
+
+            <div class="nav-menu">
+                <!-- History Nav Item - Active -->
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" id="history-nav" onclick="showPage('history'); return false;">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </div>
+                
+                <!-- Prediction Nav Item -->
+                <div class="nav-item">
+                    <a href="{% url 'predict_heart'%}" class="nav-link" id="prediction-nav" >
+                        <i class="fas fa-heart"></i>
+                        <span>Prediction</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <h6>{{ user.username }}</h6>
+                        <p>{{ user.email }}</p>
+                    </div>
+                </div>
+                <a href="{% url 'login' %}"><button class="logout-btn" onclick="showAlert('Logged out successfully!', 'success')">
+                    <i class="fas fa-sign-out-alt me-2"></i>
+                    <span>Logout</span>
+                </button></a>
+            </div>
+        </div>
+
+        <!-- RIGHT CONTENT AREA -->
+        <div class="main-content">
+            <!-- HISTORY PAGE with Django fields table -->
+            <div id="history-page" class="content-card">
+                <div class="page-header">
+                    <i class="fas fa-history"></i>
+                    <div>
+                        <h2>Prediction History</h2>
+                    </div>
+                </div>
+                <!-- Mobile-friendly info -->
+                <div class="d-md-none mb-3">
+                    <select class="filter-input" id="mobileFieldSelect">
+                        <option value="">Select field to view</option>
+                        <option value="age">Age</option>
+                        <option value="sex">Sex</option>
+                        <option value="cp">Chest Pain</option>
+                        <option value="trestbps">BP</option>
+                        <option value="chol">Cholesterol</option>
+                        <option value="fbs">FBS</option>
+                        <option value="restecg">ECG</option>
+                        <option value="thalach">Heart Rate</option>
+                        <option value="exang">Exang</option>
+                        <option value="oldpeak">Oldpeak</option>
+                        <option value="slope">Slope</option>
+                        <option value="ca">CA</option>
+                        <option value="thal">Thal</option>
+                    </select>
+                </div>
+
+                <!-- Filter Section -->
+                <!-- <div class="filter-section">
+                    <input type="text" class="filter-input" placeholder="Search by any field..." id="searchInput" onkeyup="filterTable()">
+                    <select class="filter-input" id="riskFilter" onchange="filterTable()">
+                        <option value="">select type</option>
+                        <option value="low">No Heart Disease</option>
+                        <option value="high">Heart Disease Detected</option>
+                    </select>
+                    <button class="filter-btn" onclick="filterTable()">
+                        <i class="fas fa-filter me-2"></i>Filter
+                    </button>
+                </div> -->
+
+                <!-- History Table with all Django fields -->
+                <div class="table-container">
+                    <table class="table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <!-- <th data-field="user_id">User ID <span class="django-field">user_id</span></th>  -->
+                                <th data-field="name">Name <span class="django-field">name</span></th>
+                                <th data-field="age">Age <span class="django-field">age</span></th>
+                                <th data-field="sex">Sex <span class="django-field">sex</span></th>
+                                <th data-field="cp">Chest Pain <span class="django-field">cp</span></th>
+                                <th data-field="trestbps"> Blood Pressure <span class="django-field">trestbps</span></th>
+                                <th data-field="chol">Chol <span class="django-field">chol</span></th>
+                                <th data-field="fbs">FBS <span class="django-field">fbs</span></th>
+                                <th data-field="restecg">ECG <span class="django-field">restecg</span></th>
+                                <th data-field="thalach">Heart Rate <span class="django-field">thalach</span></th>
+                                <th data-field="exang">Exang <span class="django-field">exang</span></th>
+                                <th data-field="oldpeak">Oldpeak <span class="django-field">oldpeak</span></th>
+                                <th data-field="slope">Slope <span class="django-field">slope</span></th>
+                                <th data-field="ca">CA <span class="django-field">ca</span></th>
+                                <th data-field="thal">Thal <span class="django-field">thal</span></th>
+                                <th>Risk Level</th>
+                                <!-- <th>Action</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for prediction in predictions %}
+                            <tr>
+                                {% comment %} <td>{{ prediction.user_id.id }}</td> {% endcomment %}
+                                <td>{{ prediction.name}}</td>
+                                <td>{{ prediction.age }}</td>
+                                <td>{{ prediction.sex }}</td>
+                                <td>{{ prediction.cp }}</td>
+                                <td>{{ prediction.trestbps }}</td>
+                                <td>{{ prediction.chol }}</td>
+                                <td>{{ prediction.fbs }}</td>
+                                <td>{{ prediction.restecg }}</td>
+                                <td>{{ prediction.thalach }}</td>
+                                <td>{{ prediction.exang }}</td>
+                                <td>{{ prediction.oldpeak }}</td>
+                                <td>{{ prediction.slope }}</td>
+                                <td>{{ prediction.ca }}</td>
+                                <td>{{ prediction.thal }}</td>
+                                <td>
+                                    {% if prediction.prediction == 0 %}
+                                    <span class="risk-badge risk-low">No Heart Disease</span>
+                                    {% else %}
+                                    <span class="risk-badge risk-high">Heart Disease Detected</span>
+                                    {% endif %}
+                                </td>
+                                <!-- <td>
+                                    <button class="action-btn" onclick="viewDetails('{{ prediction.id }}')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td> -->
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="16" class="text-center py-4">No datas found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item {% if not predictions.has_previous %}disabled{% endif %}">
+                            <a class="page-link" href="?page={% if predictions.has_previous %}{{ predictions.previous_page_number }}{% endif %}" onclick="return handlePagination(this)">Previous</a>
+                        </li>
+                        
+                        {% for num in predictions.paginator.page_range %}
+                            {% if predictions.number == num %}
+                                <li class="page-item active"><a class="page-link" href="?page={{ num }}" onclick="return handlePagination(this)">{{ num }}</a></li>
+                            {% elif num > predictions.number|add:'-3' and num < predictions.number|add:'3' %}
+                                <li class="page-item"><a class="page-link" href="?page={{ num }}" onclick="return handlePagination(this)">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        <li class="page-item {% if not predictions.has_next %}disabled{% endif %}">
+                            <a class="page-link" href="?page={% if predictions.has_next %}{{ predictions.next_page_number }}{% endif %}" onclick="return handlePagination(this)">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    
+    
+    <script>
+        // Function to show alert popup
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.role = 'alert';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove(); if(document.querySelectorAll('.alert').length === 0) document.getElementById('alertContainer').style.display = 'none';"></button>
+            `;
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            alertContainer.style.display = 'block';
+            
+            setTimeout(() => {
+                if (alertContainer.firstChild) {
+                    alertContainer.firstChild.remove();
+                    if (document.querySelectorAll('.alert').length === 0) {
+                        alertContainer.style.display = 'none';
+                    }
+                }
+            }, 3000);
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            sidebar.classList.toggle('active');
+            
+            if (sidebar.classList.contains('active')) {
+                menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !menuToggle.contains(event.target) && sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            }
+        });
+
+        // Function to show different pages
+        function showPage(page) {
+            document.getElementById('history-nav').classList.remove('active');
+            
+            if (page === 'history') {
+                document.getElementById('history-nav').classList.add('active');
+                showAlert('Showing history page', 'info');
+            }
+            
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+        }
+
+        // Function to go to prediction page
+        function goToPrediction() {
+            showAlert('Redirecting to prediction page (/predict)', 'success');
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                const sidebar = document.getElementById('sidebar');
+                const menuToggle = document.getElementById('menuToggle');
+                sidebar.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Uncomment for actual redirect
+            // window.location.href = '/predict';
+        }
+
+        // Function to filter table
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const riskFilter = document.getElementById('riskFilter').value;
+            const table = document.getElementById('historyTable');
+            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+            
+            for (let row of rows) {
+                let showRow = true;
+                let rowText = '';
+                
+                // Combine all cell text for searching
+                for (let cell of row.cells) {
+                    rowText += cell.textContent.toLowerCase() + ' ';
+                }
+                
+                // Search filter
+                if (searchTerm && !rowText.includes(searchTerm)) {
+                    showRow = false;
+                }
+                
+                // Risk filter
+                if (riskFilter) {
+                    const riskCell = row.cells[14]?.textContent.toLowerCase() || '';
+                    if (!riskCell.includes(riskFilter)) {
+                        showRow = false;
+                    }
+                }
+                
+                row.style.display = showRow ? '' : 'none';
+            }
+            
+            showAlert('Table filtered successfully', 'success');
+        }
+
+        // Function to view details
+        function viewDetails(predictionId) {
+            showAlert(`Viewing details for Prediction ID: ${predictionId}`, 'info');
+        }
+
+        // Handle pagination
+        function handlePagination(element) {
+            const url = element.getAttribute('href');
+            if (url && url !== '#') {
+                // In a real Django app, this would work normally
+                // For demo, we'll show an alert
+                showAlert(`Loading page ${new URLSearchParams(url.split('?')[1]).get('page')}`, 'info');
+                return false; // Prevent actual navigation for demo
+            }
+            return false;
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                const sidebar = document.getElementById('sidebar');
+                const menuToggle = document.getElementById('menuToggle');
+                sidebar.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Mobile field selector
+        document.getElementById('mobileFieldSelect')?.addEventListener('change', function(e) {
+            const field = e.target.value;
+            if (field) {
+                showAlert(`Showing details for field: ${field}`, 'info');
+            }
+        });
+    </script>
+
+    <style>
+        .alert-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .alert {
+            border-radius: 50px;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+        
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        code {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            padding: 1rem;
+            border-radius: 50px;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        th:hover::after {
+            content: attr(data-field);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 5px 15
+        }

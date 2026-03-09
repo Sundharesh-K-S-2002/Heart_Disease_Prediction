@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Health Predictor | Sign Up</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for eye icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, #0a1a2f 0%, #1b3b4f 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* External background animations */
+        .bg-orb {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 90, 120, 0.15) 0%, rgba(20, 100, 180, 0.15) 80%);
+            filter: blur(80px);
+            animation: orbFloat 25s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 80vmin;
+            height: 80vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 80%, rgba(0, 200, 255, 0.15) 0%, rgba(120, 40, 160, 0.1) 90%);
+            filter: blur(90px);
+            bottom: 0;
+            right: 0;
+            animation: orbFloat2 20s infinite alternate-reverse;
+            z-index: 0;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(-10%, -10%) scale(1); opacity: 0.4; }
+            100% { transform: translate(15%, 15%) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes orbFloat2 {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0.3; }
+            100% { transform: translate(-20%, -20%) scale(1.3); opacity: 0.6; }
+        }
+
+        /* Main card */
+        .signup-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 3rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+            padding: 3rem 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Container for centered heartbeat animations */
+        .heartbeat-center {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* Pulsing heart icon in background */
+        .central-beat {
+            font-size: 8rem;
+            color: rgba(220, 60, 80, 0.2);
+            animation: centralPulse 1.4s infinite ease-in-out;
+            filter: drop-shadow(0 0 30px rgba(220, 60, 80, 0.5));
+            transform-origin: center center;
+            line-height: 1;
+        }
+
+        @keyframes centralPulse {
+            0% { transform: scale(0.95); opacity: 0.2; }
+            30% { transform: scale(1.25); opacity: 0.5; }
+            45% { transform: scale(1.1); opacity: 0.3; }
+            60% { transform: scale(1.2); opacity: 0.4; }
+            75% { transform: scale(1.05); opacity: 0.25; }
+            100% { transform: scale(0.95); opacity: 0.2; }
+        }
+
+        /* ECG wave */
+        .ecg-center {
+            position: absolute;
+            width: 90%;
+            height: 80px;
+            background: transparent;
+            opacity: 0.3;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ecg-wave {
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0,100 L150,100 L180,30 L210,170 L240,70 L270,130 L300,100 L600,100 L630,30 L660,170 L690,70 L720,130 L750,100 L900,100 L930,50 L960,150 L990,80 L1020,120 L1050,100 L1200,100" stroke="%23dc3545" stroke-width="4" fill="none" /></svg>') repeat-x;
+            background-size: 600px 100%;
+            animation: moveWave 3.5s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes moveWave {
+            0% { background-position: 0 0; }
+            100% { background-position: 600px 0; }
+        }
+
+        /* Card content */
+        .signup-card > *:not(.heartbeat-center) {
+            position: relative;
+            z-index: 10;
+        }
+
+        .heart-icon {
+            color: #dc3545;
+            font-size: 3rem;
+            line-height: 1;
+            filter: drop-shadow(0 8px 16px rgba(220, 53, 69, 0.5));
+            animation: iconPulse 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #0b2b4a;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        /* Form styles */
+        .form-label {
+            font-weight: 600;
+            color: #1e4a6d;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 30, 50, 0.08);
+        }
+
+        .input-group-text {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-right: none;
+            color: #dc3545;
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-left: none;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #dc3545;
+        }
+
+        .password-toggle {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-left: none;
+            cursor: pointer;
+            color: #6c757d;
+            padding: 0.75rem 1rem;
+        }
+
+        .password-toggle:hover {
+            color: #dc3545;
+        }
+
+        /* Button styles - Red normally, Green on hover */
+        .btn-signup {
+            background: #dc3545;
+            border: none;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 20px 30px -8px rgba(220, 53, 69, 0.5);
+            transition: all 0.25s ease;
+            color: white;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .btn-signup:hover {
+            background: #28a745;
+            transform: translateY(-3px);
+            box-shadow: 0 25px 35px -8px #28a745;
+        }
+
+        /* OR divider */
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .or-divider span {
+            padding: 0 1rem;
+            color: #6c757d;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Login button */
+        .btn-login {
+            background: transparent;
+            border: 2px solid #dc3545;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            color: #dc3545;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .btn-login:hover {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -8px #28a745;
+        }
+
+        /* Alert styles */
+        .alert-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert {
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-note {
+            color: #2b4b68;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .strength-text {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <!-- External background animations -->
+    <div class="bg-orb" style="top: -10%; left: -5%;"></div>
+    <div class="bg-orb-2" style="bottom: -10%; right: -5%;"></div>
+
+    <!-- Alert container for popup messages -->
+    <div id="alertContainer" class="alert-popup" style="display: none;"></div>
+
+    <!-- Sign Up Card -->
+    <div class="signup-card">
+        <!-- Background heartbeat animations -->
+        <div class="heartbeat-center">
+            <div class="central-beat">❤️</div>
+            <div class="ecg-center">
+                <div class="ecg-wave"></div>
+            </div>
+        </div>
+
+        <!-- Sign Up Form Content -->
+        <div class="text-center mb-4">
+            <div class="heart-icon mb-3">❤️</div>
+            <h2>Create Account</h2>
+            <p class="text-muted">Join us for heart health monitoring</p>
+        </div>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+        </div>
+
+        <div class="mb-2">
+
+        <label class="form-label">Password</label>
+
+        <div class="input-group">
+
+        <span class="input-group-text">
+        <i class="fas fa-lock"></i>
+        </span>
+
+        <input type="password"
+        class="form-control"
+        name="password"
+        id="password"
+        placeholder="Enter your password"
+        required>
+
+        <span class="password-toggle" id="togglePassword" style="cursor:pointer; padding:10px;">
+        <i class="fas fa-eye" id="iconPassword"></i>
+        </span>
+
+        </div>
+        </div>
+
+
+        <div class="mb-2">
+
+        <label class="form-label">Confirm Password</label>
+
+        <div class="input-group">
+
+        <span class="input-group-text">
+        <i class="fas fa-lock"></i>
+        </span>
+
+        <input type="password"
+        class="form-control"
+        name="confirmPassword"
+        id="confirmPassword"
+        placeholder="Confirm your password"
+        required>
+
+        <span class="password-toggle" id="toggleConfirmPassword" style="cursor:pointer; padding:10px;">
+        <i class="fas fa-eye" id="iconConfirmPassword"></i>
+        </span>
+
+        </div>
+        </div>
+        <button type="submit" class="btn-signup">
+            <i class="fas fa-user-plus me-2"></i>Sign Up
+        </button>
+    </form>
+        <!-- OR Divider -->
+        <div class="or-divider">
+            <span>or</span>
+        </div>
+
+        <!-- Login Button -->
+        <a href="{% url 'login' %}"><button class="btn-login" id="loginBtn">
+            <i class="fas fa-sign-in-alt me-2"></i>Already have an account? Login
+        </button></a>
+    </div>
+
+    <!-- Bootstrap JS and Font Awesome -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    {% if redirect %}
+    <script>
+        setTimeout(function(){
+            window.location.href = "{% url 'login' %}";
+        }, 3000);  // 3 seconds
+    </script>
+    {% endif %}
+    <script>
+        // Password visibility toggle for main password
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            toggleIcon.classList.toggle('fa-eye');
+            toggleIcon.classList.toggle('fa-eye-slash');
+        });
+
+        // Password visibility toggle for confirm password
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const toggleConfirmIcon = document.getElementById('toggleConfirmIcon');
+
+        toggleConfirmPassword.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            toggleConfirmIcon.classList.toggle('fa-eye');
+            toggleConfirmIcon.classList.toggle('fa-eye-slash');
+        });
+
+        // Function to show alert popup
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.role = 'alert';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove(); if(document.querySelectorAll('.alert').length === 0) document.getElementById('alertContainer').style.display = 'none';"></button>
+            `;
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            alertContainer.style.display = 'block';
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                if (alertContainer.firstChild) {
+                    alertContainer.firstChild.remove();
+                    if (document.querySelectorAll('.alert').length === 0) {
+                        alertContainer.style.display = 'none';
+                    }
+                }
+            }, 3000);
+        }
+      
+
+        // Sign Up form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!username || !email || !password || !confirmPassword) {
+                showAlert('Please fill in all fields', 'danger');
+                return;
+            }
+
+            // Username validation (minimum 3 characters)
+            if (username.length < 3) {
+                showAlert('Username must be at least 3 characters long', 'danger');
+                return;
+            }
+
+            // Email validation
+            if (!email.includes('@') || !email.includes('.')) {
+                showAlert('Please enter a valid email address', 'danger');
+                return;
+            }
+
+            // Password validation (minimum 8 characters)
+            if (password.length < 8) {
+                showAlert('Password must be at least 8 characters long', 'danger');
+                return;
+            }
+
+            // Password match validation
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'danger');
+                return;
+            }
+            
+            // Demo successful signup
+            showAlert('Sign up successful! Welcome to Heart Health Predictor! 🎉', 'success');
+            
+            // Clear form
+            document.getElementById('username').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+        });
+
+        // Login button click
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            showAlert('Redirecting to login page...', 'info');
+        });
+
+        // Prevent form submission on enter key
+        document.getElementById('signupForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('signupBtn').click();
+            }
+        });
+
+        // Simple password strength indicator (bonus feature)
+        passwordInput.addEventListener('input', function() {
+            const strengthText = document.querySelector('.strength-text');
+            const password = this.value;
+            
+            if (password.length === 0) {
+                strengthText.innerHTML = '<i class="fas fa-info-circle me-1"></i>Use at least 8 characters';
+                strengthText.style.color = '#6c757d';
+            } else if (password.length < 8) {
+                strengthText.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Password too short';
+                strengthText.style.color = '#dc3545';
+            } else {
+                strengthText.innerHTML = '<i class="fas fa-check-circle me-1"></i>Password strength: Good';
+                strengthText.style.color = '#28a745';
+            }
+        });
+    </script>
+
+    <style>
+        /* Additional styles for better UX */
+        .alert {
+            border-radius: 50px;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .alert-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .alert-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+        
+        .btn-close:hover {
+            opacity: 1;
+        }
+        
+        .password-toggle {
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:active {
+            transform: scale(0.95);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .signup-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .alert-popup {
+                left: 20px;
+                right: 20px;
+                min-width: auto;
+            }
+        }
+
+        /* Smooth transitions */
+        .btn-signup, .btn-login {
+            transition: all 0.3s ease;
+        }
+
+        .password-strength {
+            transition: color 0.3s ease;
+        }
+    </style>
+</body>
+</html>

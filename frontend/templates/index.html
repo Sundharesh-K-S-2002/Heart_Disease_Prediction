@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Risk Detection</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, #0a1a2f 0%, #1b3b4f 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* External background animations */
+        .bg-orb {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 90, 120, 0.15) 0%, rgba(20, 100, 180, 0.15) 80%);
+            filter: blur(80px);
+            animation: orbFloat 25s infinite alternate ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 80vmin;
+            height: 80vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 80%, rgba(0, 200, 255, 0.15) 0%, rgba(120, 40, 160, 0.1) 90%);
+            filter: blur(90px);
+            bottom: 0;
+            right: 0;
+            animation: orbFloat2 20s infinite alternate-reverse;
+            z-index: 0;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(-10%, -10%) scale(1); opacity: 0.4; }
+            100% { transform: translate(15%, 15%) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes orbFloat2 {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0.3; }
+            100% { transform: translate(-20%, -20%) scale(1.3); opacity: 0.6; }
+        }
+
+        /* Main card */
+        .home-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 3rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 10, 30, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+            padding: 3rem 2.5rem;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Container for centered heartbeat animations */
+        .heartbeat-center {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* Pulsing heart icon in background */
+        .central-beat {
+            font-size: 12rem;
+            color: rgba(220, 60, 80, 0.25);
+            animation: centralPulse 1.4s infinite ease-in-out;
+            filter: drop-shadow(0 0 30px rgba(220, 60, 80, 0.6));
+            transform-origin: center center;
+            line-height: 1;
+        }
+
+        @keyframes centralPulse {
+            0% { transform: scale(0.95); opacity: 0.3; text-shadow: 0 0 15px #ff4d6d; }
+            30% { transform: scale(1.25); opacity: 0.7; text-shadow: 0 0 40px #ff1744; }
+            45% { transform: scale(1.1); opacity: 0.5; text-shadow: 0 0 25px #ff4d6d; }
+            60% { transform: scale(1.2); opacity: 0.65; text-shadow: 0 0 35px #ff1744; }
+            75% { transform: scale(1.05); opacity: 0.45; text-shadow: 0 0 20px #ff4d6d; }
+            100% { transform: scale(0.95); opacity: 0.3; text-shadow: 0 0 15px #ff4d6d; }
+        }
+
+        /* ECG wave */
+        .ecg-center {
+            position: absolute;
+            width: 90%;
+            height: 120px;
+            background: transparent;
+            opacity: 0.4;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ecg-wave {
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0,100 L150,100 L180,30 L210,170 L240,70 L270,130 L300,100 L600,100 L630,30 L660,170 L690,70 L720,130 L750,100 L900,100 L930,50 L960,150 L990,80 L1020,120 L1050,100 L1200,100" stroke="%23dc3545" stroke-width="4" fill="none" stroke-dasharray="8 8" /><path d="M0,100 L150,100 L180,30 L210,170 L240,70 L270,130 L300,100 L600,100 L630,30 L660,170 L690,70 L720,130 L750,100 L900,100 L930,50 L960,150 L990,80 L1020,120 L1050,100 L1200,100" stroke="%233366ff" stroke-width="2" fill="none" opacity="0.6" /></svg>') repeat-x;
+            background-size: 600px 100%;
+            animation: moveWave 3.5s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes moveWave {
+            0% { background-position: 0 0; }
+            100% { background-position: 600px 0; }
+        }
+
+        .ecg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(220,60,80,0.2) 0%, transparent 70%);
+            filter: blur(20px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        /* Floating particles */
+        .bg-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,100,130,0.2) 0%, transparent 80%);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: floatAround 15s infinite alternate;
+        }
+
+        .p1 { width: 150px; height: 150px; top: 10%; left: 5%; }
+        .p2 { width: 200px; height: 200px; bottom: 5%; right: 5%; background: radial-gradient(circle, rgba(50,150,220,0.15) 0%, transparent 80%); }
+        .p3 { width: 100px; height: 100px; top: 40%; right: 20%; }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -20px) scale(1.1); }
+        }
+
+        /* Foreground content */
+        .home-card > *:not(.heartbeat-center):not(.bg-particle) {
+            position: relative;
+            z-index: 10;
+        }
+
+        .heart-icon {
+            color: #dc3545;
+            font-size: 3.5rem;
+            line-height: 1;
+            filter: drop-shadow(0 8px 16px rgba(220, 53, 69, 0.5));
+            animation: iconPulse 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 15px #ff4d6d; }
+            100% { transform: scale(1); }
+        }
+
+        .display-5 {
+            font-weight: 700;
+            color: #0b2b4a;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .lead-description {
+            font-size: 1.2rem;
+            color: #1a374d;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem 2rem;
+            border-radius: 2rem;
+            border-left: 5px solid #0d6efd;
+            box-shadow: 0 8px 22px -8px rgba(0, 50, 90, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Button styles - Red background normally, Green on hover */
+        .btn-predict {
+            background: #dc3545;  /* Red background */
+            border: none;
+            padding: 1rem 3rem;
+            font-weight: 600;
+            font-size: 1.4rem;
+            border-radius: 60px;
+            box-shadow: 0 20px 30px -8px rgba(220, 53, 69, 0.5), 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-predict:hover {
+            background: #28a745;  /* Green background on hover */
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 30px 40px -8px #28a745;
+        }
+
+        /* Center content wrapper */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- External background animations -->
+    <div class="bg-orb" style="top: -10%; left: -5%;"></div>
+    <div class="bg-orb-2" style="bottom: -10%; right: -5%;"></div>
+
+    <!-- Main card -->
+    <div class="home-card">
+        <!-- Background heartbeat animations -->
+        <div class="heartbeat-center">
+            <div class="central-beat">❤️</div>
+            <div class="ecg-center">
+                <div class="ecg-wave"></div>
+                <div class="ecg-glow"></div>
+            </div>
+        </div>
+
+        <!-- Floating particles -->
+        <div class="bg-particle p1"></div>
+        <div class="bg-particle p2"></div>
+        <div class="bg-particle p3"></div>
+
+        <!-- Foreground content -->
+        <div class="content-wrapper">
+            <div class="heart-icon mb-3">❤️</div>
+            <h1 class="display-5 mb-3">Heart Disease Risk Detection</h1>
+            
+            <div class="lead-description mx-auto mb-5">
+                <p class="mb-0">Enter your health details to instantly check your heart disease risk or not using our machine learning prediction system.</p>
+            </div>
+
+            <!-- Button with Red background (normal) and Green on hover -->
+            <a href="{% url 'login' %}" class="btn-predict">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-arrow-right-circle-fill" viewBox="0 0 16 16">
+                    <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/>
+                </svg>
+                Start Prediction
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
